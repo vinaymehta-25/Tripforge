@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: tripforge
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/vinaymehta-25/Tripforge.git
+    targetRevision: main
+    path: helm/tripforge
+    helm:
+      valueFiles:
+        - ../../gitops/values-baseline.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: tripforge
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

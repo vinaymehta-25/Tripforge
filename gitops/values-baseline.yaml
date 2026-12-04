@@ -1,0 +1,8 @@
+# Baseline pipeline: image tags are bumped here by hand (one commit = one deployment).
+# Replace with the commit SHA tags shown on GitHub > Packages.
+backend:
+  image:
+    tag: "bcdb4cdfede3c58f0dc1959d214a8d311f802f9c"
+frontend:
+  image:
+    tag: "bcdb4cdfede3c58f0dc1959d214a8d311f802f9c"
