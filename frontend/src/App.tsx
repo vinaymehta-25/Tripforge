@@ -213,7 +213,7 @@ function Discover({ onCreate }: { onCreate: (destination?: Destination) => void 
   }, [query, region, retryCount]);
   const regions = ["all", "Asia", "Europe", "Africa", "Americas"];
   return <div className="discover-page">
-    <PageHeading eyebrow="Go where you feel" title="Find your somewhere." subtitle="A few places to get the feeling started. Your trip takes shape from there." action={<span className="result-count"><Compass size={15} />{destinations.length} places</span>} />
+    <PageHeading eyebrow="Go where you feel" title="Find your somewhere." subtitle="A few places to get the feeling started. Your trip takes shape from there." action={<span className="result-count"><Compass size={15} />{loading ? "Searching..." : `${destinations.length} ${destinations.length === 1 ? "destination" : "destinations"}`}</span>} />
     <div className="discover-toolbar"><div className="search-box"><Search size={17} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search places, countries, or a feeling…" /><kbd>⌘ K</kbd></div>
       <div className="region-pills">{regions.map((item) => <button key={item} className={"filter-pill " + (region === item ? "selected" : "")} onClick={() => setRegion(item)}>{item === "all" ? "Everywhere" : item}</button>)}</div></div>
     <ErrorBanner message={error} />
