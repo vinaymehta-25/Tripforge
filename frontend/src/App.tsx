@@ -220,7 +220,7 @@ function Discover({ onCreate }: { onCreate: (destination?: Destination) => void 
     {error && <button className="button button-soft" onClick={() => setRetryCount((count) => count + 1)}>Retry</button>}
     {loading && <p role="status">Searching destinations...</p>}
     <div className="destination-grid discover-grid">{destinations.map((item) => <DestinationCard key={item.id} destination={item} onPlan={() => onCreate(item)} />)}</div>
-    {!loading && !destinations.length && !error && <div className="empty-state"><div className="empty-icon"><Search size={22} /></div><h3>No places found just yet</h3><p>Try another search or choose a different part of the world.</p><button className="button button-soft" onClick={() => { setQuery(""); setRegion("all"); }}>Clear search</button></div>}
+    {!loading && !destinations.length && !error && <div className="empty-state"><div className="empty-icon"><Search size={22} /></div><h3>No places found just yet</h3><p>Try another search or choose a different part of the world.</p><button className="button button-soft" onClick={() => { setQuery(""); setRegion("all"); }}>Clear filters</button></div>}
   </div>;
 }
 
