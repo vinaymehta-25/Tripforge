@@ -50,7 +50,7 @@ function AuthScreen({ onAuth }: { onAuth: (result: AuthResult) => void }) {
     </div>
     <div className="auth-panel"><div className="auth-card">
       <div className="mobile-brand brand"><span className="brand-mark"><Compass size={18} /></span><span>tripforge</span></div>
-      <span className="eyebrow">{mode === "register" ? "Your next chapter" : "Welcome back"}</span>
+      <span className="eyebrow">{mode === "register" ? "Plan your next adventure" : "Welcome back"}</span>
       <h2>{mode === "register" ? "Start planning." : "Pick up where you left off."}</h2>
       <p className="muted">Save the places you dream about, then make a trip of it.</p>
       <form className="form-stack" onSubmit={submit}>
