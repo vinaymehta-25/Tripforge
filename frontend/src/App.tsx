@@ -190,6 +190,7 @@ function Discover({ onCreate }: { onCreate: (destination?: Destination) => void 
   const [destinations, setDestinations] = useState<Destination[]>([]);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
+  const [retryCount, setRetryCount] = useState(0);
   useEffect(() => {
     const controller = new AbortController();
     setLoading(true);
@@ -209,13 +210,14 @@ function Discover({ onCreate }: { onCreate: (destination?: Destination) => void 
       window.clearTimeout(timeout);
       controller.abort();
     };
-  }, [query, region]);
+  }, [query, region, retryCount]);
   const regions = ["all", "Asia", "Europe", "Africa", "Americas"];
   return <div className="discover-page">
     <PageHeading eyebrow="Go where you feel" title="Find your somewhere." subtitle="A few places to get the feeling started. Your trip takes shape from there." action={<span className="result-count"><Compass size={15} />{destinations.length} places</span>} />
     <div className="discover-toolbar"><div className="search-box"><Search size={17} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search places, countries, or a feeling…" /><kbd>⌘ K</kbd></div>
       <div className="region-pills">{regions.map((item) => <button key={item} className={"filter-pill " + (region === item ? "selected" : "")} onClick={() => setRegion(item)}>{item === "all" ? "Everywhere" : item}</button>)}</div></div>
     <ErrorBanner message={error} />
+    {error && <button className="button button-soft" onClick={() => setRetryCount((count) => count + 1)}>Retry</button>}
     {loading && <p role="status">Searching destinations...</p>}
     <div className="destination-grid discover-grid">{destinations.map((item) => <DestinationCard key={item.id} destination={item} onPlan={() => onCreate(item)} />)}</div>
     {!loading && !destinations.length && !error && <div className="empty-state"><div className="empty-icon"><Search size={22} /></div><h3>No places found just yet</h3><p>Try another search or choose a different part of the world.</p><button className="button button-soft" onClick={() => { setQuery(""); setRegion("all"); }}>Clear search</button></div>}
