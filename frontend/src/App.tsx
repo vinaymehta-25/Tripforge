@@ -54,7 +54,7 @@ function AuthScreen({ onAuth }: { onAuth: (result: AuthResult) => void }) {
       <h2>{mode === "register" ? "Start planning." : "Pick up where you left off."}</h2>
       <p className="muted">Save the places you dream about, then make a trip of it.</p>
       <form className="form-stack" onSubmit={submit}>
-        {mode === "register" && <label>Your name<input value={name} onChange={(event) => setName(event.target.value)} placeholder="Alex Morgan" autoComplete="name" minLength={2} required /></label>}
+        {mode === "register" && <label>Your name<input value={name} onChange={(event) => setName(event.target.value)} placeholder="Alex Morgan" autoComplete="name" minLength={2} maxLength={80} required /></label>}
         <label>Email address<input type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" autoComplete="email" required /></label>
         <label>Password<input type="password" value={password} onChange={(event) => setPassword(event.target.value)} placeholder="At least 8 characters" autoComplete={mode === "register" ? "new-password" : "current-password"} minLength={mode === "register" ? 8 : 1} required /></label>
         {error && <div className="form-error">{error}</div>}
