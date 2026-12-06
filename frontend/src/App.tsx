@@ -189,14 +189,19 @@ function Discover({ onCreate }: { onCreate: (destination?: Destination) => void 
   const [region, setRegion] = useState("all");
   const [destinations, setDestinations] = useState<Destination[]>([]);
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(true);
   useEffect(() => {
     const controller = new AbortController();
+    setLoading(true);
     const timeout = window.setTimeout(() => {
       setError("");
       api.destinations(query, region, controller.signal)
         .then(setDestinations)
         .catch((reason) => {
           if (reason.name !== "AbortError") setError(reason.message);
+        })
+        .finally(() => {
+          if (!controller.signal.aborted) setLoading(false);
         });
     }, 300);
 
@@ -211,8 +216,9 @@ function Discover({ onCreate }: { onCreate: (destination?: Destination) => void 
     <div className="discover-toolbar"><div className="search-box"><Search size={17} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search places, countries, or a feeling…" /><kbd>⌘ K</kbd></div>
       <div className="region-pills">{regions.map((item) => <button key={item} className={"filter-pill " + (region === item ? "selected" : "")} onClick={() => setRegion(item)}>{item === "all" ? "Everywhere" : item}</button>)}</div></div>
     <ErrorBanner message={error} />
+    {loading && <p role="status">Searching destinations...</p>}
     <div className="destination-grid discover-grid">{destinations.map((item) => <DestinationCard key={item.id} destination={item} onPlan={() => onCreate(item)} />)}</div>
-    {!destinations.length && !error && <div className="empty-state"><div className="empty-icon"><Search size={22} /></div><h3>No places found just yet</h3><p>Try another search or choose a different part of the world.</p><button className="button button-soft" onClick={() => { setQuery(""); setRegion("all"); }}>Clear search</button></div>}
+    {!loading && !destinations.length && !error && <div className="empty-state"><div className="empty-icon"><Search size={22} /></div><h3>No places found just yet</h3><p>Try another search or choose a different part of the world.</p><button className="button button-soft" onClick={() => { setQuery(""); setRegion("all"); }}>Clear search</button></div>}
   </div>;
 }
 
