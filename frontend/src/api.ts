@@ -32,7 +32,7 @@ export const api = {
   me: () => request<User>("/auth/me"),
   invitations: () => request<Invitation[]>("/auth/invitations"),
   acceptInvitation: (token: string) => request<{ ok: boolean; trip_id: number }>("/auth/invitations/accept", { method: "POST", body: json({ token }) }),
-  destinations: (q = "", region = "all") => request<Destination[]>("/destinations?q=" + encodeURIComponent(q) + "&region=" + encodeURIComponent(region)),
+  destinations: (q = "", region = "all", signal?: AbortSignal) => request<Destination[]>("/destinations?q=" + encodeURIComponent(q) + "&region=" + encodeURIComponent(region), { signal }),
   trips: (status = "all") => request<Trip[]>("/trips?status=" + status),
   trip: (id: number) => request<TripDetail>("/trips/" + id),
   createTrip: (payload: unknown) => request<Trip>("/trips", { method: "POST", body: json(payload) }),

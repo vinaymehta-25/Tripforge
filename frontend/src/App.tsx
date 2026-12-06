@@ -190,8 +190,20 @@ function Discover({ onCreate }: { onCreate: (destination?: Destination) => void 
   const [destinations, setDestinations] = useState<Destination[]>([]);
   const [error, setError] = useState("");
   useEffect(() => {
-    const timeout = window.setTimeout(() => api.destinations(query, region).then(setDestinations).catch((reason) => setError(reason.message)), 300);
-    return () => window.clearTimeout(timeout);
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => {
+      setError("");
+      api.destinations(query, region, controller.signal)
+        .then(setDestinations)
+        .catch((reason) => {
+          if (reason.name !== "AbortError") setError(reason.message);
+        });
+    }, 300);
+
+    return () => {
+      window.clearTimeout(timeout);
+      controller.abort();
+    };
   }, [query, region]);
   const regions = ["all", "Asia", "Europe", "Africa", "Americas"];
   return <div className="discover-page">
