@@ -2,7 +2,7 @@
 # Replace with the commit SHA tags shown on GitHub > Packages.
 backend:
   image:
-    tag: "2598a1ed561d594a836a1c0728919739b0ab1dfe"
+    tag: "9a539bf3949c19ee288bddf08b19f3fadcd71c62"
 frontend:
   image:
-    tag: "2598a1ed561d594a836a1c0728919739b0ab1dfe"
+    tag: "9a539bf3949c19ee288bddf08b19f3fadcd71c62"
