@@ -190,7 +190,7 @@ function Discover({ onCreate }: { onCreate: (destination?: Destination) => void 
   const [destinations, setDestinations] = useState<Destination[]>([]);
   const [error, setError] = useState("");
   useEffect(() => {
-    const timeout = window.setTimeout(() => api.destinations(query, region).then(setDestinations).catch((reason) => setError(reason.message)), 140);
+    const timeout = window.setTimeout(() => api.destinations(query, region).then(setDestinations).catch((reason) => setError(reason.message)), 300);
     return () => window.clearTimeout(timeout);
   }, [query, region]);
   const regions = ["all", "Asia", "Europe", "Africa", "Americas"];
